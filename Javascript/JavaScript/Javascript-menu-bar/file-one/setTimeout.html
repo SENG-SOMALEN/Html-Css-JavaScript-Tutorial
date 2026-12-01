@@ -1,0 +1,88 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width= , initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="timeout()">START</button>
+    <button onclick="clearTimeout()">CLEAR</button>
+
+
+
+    <script>
+
+// setTimeout គឺជាមុខងារមូលដ្ឋាននៅក្នុង JavaScript ដែលអនុញ្ញាតឱ្យអ្នកកំណត់ពេលវេលាដំណើរការកូដបន្ទាប់ពីពេលវេលាដែលបានកំណត់។
+
+// Basic Syntax setTimeout(function, delay, [arg1], [arg2], ...);
+// function: The function to execute after the delay
+// delay: Time in milliseconds (1000ms = 1 second) to wait before execution
+// arg1, arg2, ...: Optional arguments to pass to the function
+
+// setTimeout(callback, delay)
+let timeoutID;
+function clearTimeout(){
+    clearTimeout(timeoutID);
+    console.log('CLEAR');
+}
+
+
+function timeout (){
+    setTimeout(()=>{window.alert('Hello!')},3000);
+    console.log('START');
+}
+
+
+function timeout(name){
+    console.log(`Hello! ${name}`);
+}
+setTimeout(timeout, 1000, 'malen')
+
+//សរសេរកូដដែលបង្ហាញសារមួយបន្ទាប់ពី 3 វិនាទី។
+setTimeout(()=>{
+    console.log('Hello! "word')
+}, 3000)
+
+//សរសេរមុខងារដែលទទួលឈ្មោះ ហើយបង្ហាញសារស្វាគមន៍បន្ទាប់ពី 1.5 វិនាទី។
+function myname(name){
+    console.log(`Welcome! ${name}`);
+}
+setTimeout(myname, 1500, 'Malen')
+
+//សរសេរកូដដែលកំណត់ timeout ហើយលុបវាមុនពេលវាដំណើរការ។
+function timeId(){
+    setTimeout(() => {
+        console.log('is not show');
+    }, 3000);
+}
+clearTimeout(timeId);
+console.log('delete');
+
+//សរសេរកូដដែលរាប់ចុះពី 5 ដល់ 0 ដោយប្រើ setTimeout និងរង់ចាំ 1 វិនាទីសម្រាប់រាល់លេខ។
+
+let count = 5;
+
+function countdown() {
+  console.log(count);
+  count--;
+  
+  if (count >= 0) {
+    setTimeout(countdown, 1000);
+  } else {
+    console.log('START!');
+  }
+}
+countdown();
+
+//សរសេរអនុគមន៍មួយដែលទទួលអនុគមន៍ផ្សេង និងពេលវេលាពន្យារ ហើយដំណើរការអនុគមន៍នោះបន្ទាប់ពីពេលវេលាដែលបានកំណត់។
+
+function delay(func, waitTime){
+    setTimeout(func, waitTime);
+}
+delay(()=>{
+    console.log('work');
+}, 3000)
+
+    </script>
+</body>
+</html>

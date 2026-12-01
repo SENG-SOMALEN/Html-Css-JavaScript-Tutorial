@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Search (Advanced)</title>
+</head>
+<body style="font-family: sans-serif; background: black; color: whitesmoke;">
+    <div>
+        <h1>🔎Fruit Search (Advanced)</h1>
+        <input type="text" id="input" placeholder="Search" oninput="searchData()">
+        <button onclick="sortAZ()">sortA-Z</button>
+        <button onclick="sortZA()">sortZ-A</button>
+        <h5 id="message"></h5>
+        <ul style="font-size: 24px;" id="display"></ul>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const displayEl = document.getElementById("display");
+        const messageEl = document.getElementById("message");
+
+        // create array of object for fruits
+        const fruits = [
+            {id: 1, name: "Apple", emoji: "🍎"},
+            {id: 2, name: "Banan", emoji: "🍌"},
+            {id: 3, name: "Cherry", emoji: "🍒"}
+        ];
+
+        // fun show data use map
+        function showData(list, keyword = ""){
+
+            // search statement
+            if (list.length === 0) {
+                displayEl.innerHTML = "";
+                messageEl.innerHTML = "❌ No result found!";
+                return;
+            }
+            messageEl.innerHTML = "";
+
+            displayEl.innerHTML = list.map(item=> {
+                let name = item.name;
+
+                // highlight text
+                if (keyword !== "") {
+                    const regex = new RegExp(`(${keyword})`, "gi");
+                    name = name.replace(regex, "<mark>$1</mark>");
+                }
+
+                return `<li> ${item.emoji} ${name} </li>`
+            }).join("");
+        };
+        // calling fun parameter 
+        showData(fruits);
+
+        // fun search data use filter
+        function searchData(){
+            const valueEl = inputEl.value.trim().toLowerCase();
+            
+
+            // create new arr
+            const filtered = fruits.filter(items=> 
+                items.name.toLowerCase().includes(valueEl) ||
+                items.emoji.includes(valueEl)
+            );
+
+            // calling fun show
+            showData(filtered , valueEl);
+        };
+
+        function sortAZ(){
+            fruits.sort((a, b)=> a.name.localeCompare(b.name));
+            searchData();
+        };
+
+        function sortZA(){
+            fruits.sort((a, b)=> b.name.localeCompare(a.name));
+            searchData();
+        }
+    </script>
+</body>
+</html>

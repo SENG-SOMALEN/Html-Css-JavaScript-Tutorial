@@ -1,0 +1,117 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- CDN linke tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- linke Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        /* Remove the old animation and add this instead */
+        /* .button-menu i {
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .button-menu:hover i {
+            transform: rotate(180deg);
+        } */
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="max-w-7xl mx-auto">
+            <ul class="flex gap-5">
+                <a href="">Home</a>
+                <!-- pages dropdwon -->
+                <div class="relative button-container">
+                    <button class="button-menu">Pages<i class="fas fa-chevron-down text-base ml-1"></i></button>
+                    <div class="button-dropdown absolute transition delay-150 duration-300 ease-in-out opacity-0 bg-gray-200 grid grid-col-1 px-2 py-1 w-35 rounded-sm">
+                        <a href="" class="p-1 my-1 rounded-sm">Page</a>
+                        <a href="" class="p-1 my-1 rounded-sm">Catagories</a>
+                        <a href="" class="p-1 my-1 rounded-sm">Account</a>
+                    </div>
+                </div>
+                <!-- blog dropdown -->
+
+                <div class="relative button-container">
+                    <button class="button-menu">Blog<i class="fas fa-chevron-down text-base ml-1 transition-transform duration-300"></i></button>
+                    <div class="button-dropdown absolute transition delay-150 duration-300 ease-in-out opacity-0 bg-gray-200 grid grid-col-1 px-2 py-1 w-35 rounded-sm">
+                        <a href="" class="p-1 my-1 rounded-sm">Blog</a>
+                        <a href="" class="p-1 my-1 rounded-sm">Blog Details</a>
+                    </div>
+                </div>
+                <a href="" class="mx-5">Contact</a>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Javascript -->
+    <script>
+        "use strict"
+        //secnd code dropdown
+        document.addEventListener("DOMContentLoaded", function(){
+            const buttonContainer = document.querySelectorAll(".button-container");
+            // open dropdown function
+            function openDropdown(dropdown){
+                dropdown.style.opacity = "1";
+                dropdown.style.visibility = "visible";
+                dropdown.style.transition = "opacity 0.3s ease, visibility 0.3s ease";
+            };
+            // close dropdown fuction
+            function closeDropdown(dropdown){
+                dropdown.style.opacity = "0";
+                dropdown.style.visibility = "hidden";
+                dropdown.style.transition = "opacity 0.3s ease, visibility 0.3s ease";
+            };
+
+            // links effect function 
+            function linkEffect(links){
+                links.addEventListener("mouseenter", (item)=>{
+                    item.target.style.backgroundColor = "#87CEEB";
+                    item.target.style.transition = "background-color 0.3s ease";
+                });
+                links.addEventListener("mouseleave", (item)=>{
+                    item.target.style.backgroundColor = "transparent";
+                    item.target.style.transition = "background-color 0.3s ease";
+                });
+            };
+            // icon animation function
+
+            // event listeners
+            buttonContainer.forEach((container)=>{
+                const buttonMenu = container.querySelector(".button-menu");
+                const buttonDropdown = container.querySelector(".button-dropdown");
+                const buttonLinks = buttonDropdown.querySelectorAll("a");
+                const buttonIcon = container.querySelector(".fas");
+                // icon animation
+                
+
+                // button menu
+                buttonMenu.addEventListener("mouseenter", ()=>{
+                    openDropdown(buttonDropdown);
+                    
+                });
+                buttonMenu.addEventListener("mouseleave", ()=>{
+                    closeDropdown(buttonDropdown);
+                });
+
+                //button dropdown
+                buttonDropdown.addEventListener("mouseenter", ()=>{
+                    openDropdown(buttonDropdown);
+                });
+                buttonDropdown.addEventListener("mouseleave", ()=>{
+                    closeDropdown(buttonDropdown);
+                });
+
+                // links effect
+                buttonLinks.forEach((link)=>{
+                    linkEffect(link);
+                });
+            });
+        });
+    
+    </script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="icon" href="../images/personal-removebg-preview.png" type="image/x-icon">
+                <!-- icon-link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+                <!-- style  -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+        }
+
+                /* header-style */       
+        img {
+            width: 40px;
+            cursor: pointer;
+        }
+        header div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 0;
+        }
+        h3 a {
+            text-decoration: none;
+        }
+
+                /* navber-style */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 50px;
+            background-color: darkgray;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            margin-right: 20px;
+        }
+        nav a {
+            font-size: 20px;
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+        }
+        nav img {
+            width: 50px;
+            cursor: pointer;
+        }
+        nav div h2 {
+            font-size: 30px;
+        }
+        .fa-solid {
+            font-size: 25px;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+
+                /* main  */
+        .contact {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 30px 0;
+            min-height: 80vh;
+            background-color: lightgray;
+        }
+        .contact section {
+            background-color: white;
+            /* padding: 20px; */
+            /* border-radius: 10px; */
+            display: flex;
+        }
+        .contact .contact-form { 
+            /* background: lightgoldenrodyellow; */
+            width: 350px;
+            padding: 20px;
+        }
+        .contact .contact-form h1 {
+            margin-bottom: 20px;
+        }
+        .contact .contact-form input {
+            width: 90%;
+            padding: 7px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .contact .contact-form textarea {
+            width: 90%;
+            padding: 5px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            resize: vertical;
+        }
+        .contact .contact-form button {
+            width: 90%;
+            margin-top: 10px;
+            padding: 7px 25px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+        }
+
+                /* footer-style  */
+        footer {
+            /* background-color: lightgray; */
+            padding: 20px 0 0 0;
+            margin-top: 20px;
+        }
+        footer section {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 50px;
+            gap: 50px;
+        }
+        footer section div {
+            max-width: 300px;
+            cursor: pointer;
+        }
+        .about-me h3, .contact-info h3, .linke h3 {
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 22px;
+        }
+        .about-me p {
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .contact-info i {
+            margin-left: 0px;
+            margin-right: 5px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .linke p a {
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+<body>
+                <!-- header  -->
+    <header>
+        <div>
+            <img src="../images/logo-square-01.png" alt="istad-logo">
+            <h3><a href="https://www.cstad.edu.kh/" target="_blank">Institute of Science and Technology Advanced Development</a></h3>
+        </div>
+                <!-- nanigation bar -->
+        <nav>
+            <div>
+                <img src="../images/front-end-logo.png" alt="front-end-logo">
+                <h2>Front <span style="color: darkblue;">Development</span></h2>
+            </div>
+            <ul>
+                <li><a href="./index.html">Home</a></li>
+                <li><a href="./about.html">About</a></li>
+                <li><a href="./contact.html">Contact</a></li>
+                <i class="fa-solid fa-moon fa-spin-pulse"></i>
+            </ul>
+        </nav>
+    </header>
+    
+                <!-- main  -->
+    <main class="contact">
+        <section>
+            <article class="contact-form">
+                <form>
+                    <h1>Contact Us</h1>
+                    <label for="name">Name:</label><br>
+                    <input type="text" id="name" name="name" required><br><br>
+                    <label for="email">Email:</label><br>
+                    <input type="email" id="email" name="email" required><br><br>
+                    <label for="message">Message:</label><br>
+                    <textarea id="message" name="message" rows="4" required></textarea><br>
+                    <button type="submit">Submit</button>
+                </form>
+            </article>
+            <article>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.631478132765!2d104.89921187481747!3d11.578254588623496!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951e96d257a6f%3A0x6b66703c5fc0c7cc!2sScience%20and%20Technology%20Advanced%20Development%20Co.%2C%20Ltd.!5e0!3m2!1sen!2skh!4v1758007716708!5m2!1sen!2skh" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </article>
+        </section>
+    </main>
+
+                <!-- footer  -->
+    <footer>
+        <section>
+            <div class="about-me">
+                <h3>front end Development</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod. Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+            </div>
+            <div class="contact-info">
+                <h3>Contact Info</h3>
+                <p><i class="fa-solid fa-phone"></i>Phone: +855 123 456 789</p>
+                <p><i class="fa-solid fa-envelope"></i>Email: lensengsoma55@gmail.com</p>
+            </div>
+            <div class="linke">
+                <h3>Quick Links</h3>
+                <p><a href="./index.html">Home</a></p>
+                <p><a href="./about.html">About</a></p>
+                <p><a href="./contact.html">Contact</a></p>
+            </div>
+        </section>
+        <div style="text-align: center; padding: 10px;">
+            <p>&copy; 2025 Seng Somalen. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

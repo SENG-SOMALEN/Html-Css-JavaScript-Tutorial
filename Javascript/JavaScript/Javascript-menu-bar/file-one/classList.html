@@ -1,0 +1,104 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* button{
+            padding: 10px 25px;
+            border: none;
+            font-size: 25px;
+            cursor: pointer;
+            transition: .3s;
+            border-radius: 20px;
+        }
+        .btn-bg{
+            background-color: yellowgreen;
+        }
+        .bg{
+            background-color: rgb(75, 44, 210);
+        } */
+
+        .myButton{
+            padding: 10px 25px;
+            display: flex;
+            flex-direction: column;
+            margin-top: 10px;
+            border: none;
+            font-size: 24px;
+        }
+        .hover{
+            font-weight: 700;
+            transition: .3;
+        }
+        .active{
+            background: rgb(142, 131, 153);
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- <button>myButton</button> -->
+
+    <button class="myButton">Button1</button>
+    <button class="myButton">Button2</button>
+    <button class="myButton">Button3</button>
+    <button class="myButton">Button4</button>
+    <button class="myButton">Button5</button>
+    <script>
+// លក្ខណសម្បត្តិធាតុនៅក្នុង javascript ដែលប្រើដើម្បីធ្វើអន្តរកម្មជាមួយបញ្ជីនៃថ្នាក់ (css class) 
+// របស់ធាតុអនុញ្ញាតឱ្យអ្នកបង្កើតថ្នាក់ដែលអាចប្រើឡើងវិញបានសម្រាប់ធាតុជាច្រើននៅទូទាំងគេហទំព័ររបស់អ្នក។
+
+//classList.add()
+//classList.remove()
+//classList.toggle(remove if present, add if not)
+//classList.replace(oldclass, newclass)
+//classList.contains
+
+        //calssList.add and .toggle
+        // const myButton = document.querySelector('button');
+        // myButton.addEventListener("mouseover", event =>{
+        //     event.target.classList.toggle("btn-bg")
+        // });
+
+        //classList.remove and .toggle
+        // myButton.addEventListener("mouseout", event =>{
+        //     event.target.classList.toggle("btn-bg")
+        // });
+        
+
+        //classList.replace(oldclass, newclass) nad contains
+
+        // const Newbutton = document.querySelector('button');
+
+        // Newbutton.classList.add("btn-bg");
+
+        // Newbutton.addEventListener("click", event =>{
+
+        //     if(event.target.classList.contains("bg")){
+        //         event.target.textContent += "😊";
+        //     }
+        //     else{
+        //         event.target.classList.replace("btn-bg", "bg");
+        //     }
+            
+        // })
+
+
+        let NewButton = document.querySelectorAll('.myButton');
+        NewButton.forEach(button =>{
+            button.classList.add('active')
+        })
+        NewButton.forEach(button =>{
+            button.addEventListener('mouseover', event =>{
+                event.target.classList.toggle('hover');
+            })
+        })
+        NewButton.forEach(button =>{
+            button.addEventListener('mouseout', event =>{
+                event.target.classList.toggle('hover');
+            })
+        })
+    </script>
+</body>
+</html>

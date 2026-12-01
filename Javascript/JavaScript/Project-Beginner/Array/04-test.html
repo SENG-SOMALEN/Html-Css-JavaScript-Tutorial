@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: sans-serif;">
+    <div>
+        <h1>Arry of Object</h1>
+        <button onclick="addFruist()">add</button>
+        <button onclick="removeFruits()">remove</button>
+        <input type="text"  id="input" placeholder="enter fruit">
+        <input type="text" id="emoji" placeholder="enter emoji">
+        <h3 id="render"></h3>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const renderEl = document.getElementById("render");
+        const emojiEl = document.getElementById("emoji")
+
+        const fruits = [{
+            id: "01",
+            name: "apple",
+            emoji: "🍎"
+        }]
+
+        // show fun
+        function showFruits(){
+            let result = "";
+
+            // render item
+            fruits.forEach((item)=>{
+                result += `<li>${item.emoji} ${item.name} </li>`
+            });
+
+            renderEl.innerHTML = result;
+        };
+
+        function addFruist() {
+            const valueName = inputEl.value.trim();
+            const valueEmoji = emojiEl.value.trim();
+            
+            //check statement input emty
+            if (valueName === "" || valueEmoji === "") {
+                alert("Pleaes enter fruit name and emojo!");
+                return;
+            }
+
+            // use push for add item
+            fruits.push({
+                name: valueName,
+                emoji: valueEmoji
+            });
+
+            inputEl.value = ""; // clear input
+            emojiEl.value = ""; // clear input
+            showFruits();
+        };
+
+        // remove fun
+        function removeFruits(){
+            const valueName = inputEl.value.trim();
+            const valueEmoji = emojiEl.value.trim();
+
+            // statement input when user input emty
+            if (valueName === "" || valueEmoji === "") {
+                alert("Please enter name and emoji remove");
+                return;
+            }
+
+            const index = fruits.indexOf(valueName, valueEmoji);
+
+            // statement delete limit 0
+            if (index === -1) {
+                alert("fruits not found!");
+                return;
+            }
+            
+            // use splice for delete by index
+            fruits.splice(index, 1)
+            inputEl.value = "";
+            emojiEl.value = "";
+            showFruits();
+        };
+        showFruits();
+    </script>
+</body>
+</html>

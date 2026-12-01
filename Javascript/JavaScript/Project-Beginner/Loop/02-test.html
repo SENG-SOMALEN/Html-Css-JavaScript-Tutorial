@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>For loop in Array🍎</h1>
+        <button onclick="displayFruite()">Show all Fruits</button>
+        <ul id="render"></ul>
+    </div>
+
+    <script>
+        "use strict";
+        const renderEl = document.getElementById("render");
+
+        const arr = ["🍎Apple", "🍌Banana", "🥭Mango"];
+        let listFruite = "";
+
+        function displayFruite() {
+            for (let i = 0; i < arr.length; i++) {
+                listFruite += `<li>Item${i +1}: ${arr}</li>`;
+            };
+            renderEl.innerHTML = listFruite;
+        }
+    </script>
+</body>
+</html>

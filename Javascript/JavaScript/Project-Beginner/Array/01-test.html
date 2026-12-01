@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array🍎</title>
+</head>
+<body style="background-color: black; color: white;">
+    <div>
+        <h1>Array Color</h1>
+        <p id="render"></p>
+    </div>
+
+    <script>
+        "use strict";
+        const renderEl = document.getElementById("render");
+
+        const colors = ["red", "blue", "green"];
+        renderEl.innerHTML = 
+        colors[0]+ "<br>" +
+        colors[1]+ "<br>" +
+        colors[2]
+
+        const animals = ["cat", "dog", "pig"];
+        renderEl.innerHTML = 
+        animals[0] + "<br>" +
+        animals[1] + "<br>" +
+        animals[2]
+
+        // arry in for loop
+        const fruits = ["🍎apple", "🍌banana", "🥭mango"];
+        let result = "";
+        for (let i = 0; i < fruits.length; i++) {
+            result += "<li>item: " + fruits[i] + "</li>";
+        }
+
+        renderEl.innerHTML = result;
+    </script>
+</body>
+</html>

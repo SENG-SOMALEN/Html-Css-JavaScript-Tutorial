@@ -1,0 +1,25 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <!-- linke cdn tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-500 flex justify-center">
+    <section class="mt-30 w-150">
+        <div class="flex w-150 mb-5">
+            <input id="input-value" type="text" placeholder="Enter your task" class="p-2 outline-none rounded-l-md border-1 w-full placeholder:text-gray-300 text-gray-300">
+            <button id="button-submit" class="px-5 text-gray-300 py-2 bg-green-500 rounded-r-md cursor-pointer">Add</button>
+        </div>
+        <div class="relative after:content-[''] after:absolute after:left-0 after:top-0 after:bg-gray-300 after:w-full after:h-[1px] mb-7"></div>
+        <div id="container" class="bg-blue-50 rounded-sm">
+            <!-- edd -->
+        </div>
+    </section>
+
+
+    <!-- script -->
+    <script src="./js/script.js"></script>
+</body>
+</html>

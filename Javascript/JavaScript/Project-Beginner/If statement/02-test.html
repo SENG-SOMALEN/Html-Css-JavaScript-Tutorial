@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Software check your age</h1>
+        <input id="input" type="number" placeholder="Enter your age">
+        <h2>check license!</h2>
+        <select id="visionInput">
+            <option value="yes">yes</option>
+            <option value="no">no</option>
+        </select>
+        <button id="btn">submit</button>
+        <h3 id="display"></h3>
+    </div>
+    <script>
+
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const visionInputEl = document.getElementById("visionInput");
+        const buttonEl = document.getElementById("btn");
+        const displayEl = document.getElementById("display");
+
+        let resultEl = "";
+        
+        buttonEl.addEventListener("click", ()=>{
+            const valueEl = Number(inputEl.value);
+            const visionEl = visionInputEl.value;
+
+            if (valueEl >= 18) {
+                if (visionEl === "yes") {
+                    resultEl = "អ្នកមានប័ណ្ឌបើកបរ";
+                }
+                else {
+                    resultEl = "អ្នកមិនមានប័ណ្ឌបើកបរ"
+                }
+            }
+            else {
+                resultEl = "អ្នកមានអាយុមិនគ្រាន់ទេ សម្រាប់ការបើកបរ"
+            }
+            displayEl.textContent = resultEl;
+        });
+    </script>
+</body>
+</html>

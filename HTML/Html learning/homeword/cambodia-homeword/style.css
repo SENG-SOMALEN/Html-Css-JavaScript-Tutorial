@@ -1,0 +1,49 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    position: absolute;
+    top: 50%;
+    right: 50%;
+    transform: translate(50%, -50%);
+    background-color: rgb(123, 120, 120);
+}
+.national-flag {
+    position: relative;
+    background-color: rgb(214, 200, 200);
+    width: 350px;
+    height: 205px;
+}
+.national-flag .box1 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background-color: blue;
+}
+.national-flag .box2 {
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    height: 95px;
+    background-color: red;
+}
+.national-flag .box3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55px;
+    background-color: blue;
+}
+.box2 .image-angkor {
+    position: absolute;
+    top: 5px;
+    left: 80px;
+    width: 190px;
+    height: 85px;
+}

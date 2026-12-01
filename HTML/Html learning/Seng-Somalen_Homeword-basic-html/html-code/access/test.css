@@ -1,0 +1,267 @@
+                /* font */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+            min-height: 100vh;
+        }
+
+                /* header-style */    
+        header {
+            position: sticky;
+            backdrop-filter: blur(10px);
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }   
+        img {
+            width: 40px;
+            cursor: pointer;
+        }
+        header div {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 0;
+        }
+        h3 a {
+            text-decoration: none;
+        }
+
+                /* navber-style */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 50px;
+            background-color: darkgray;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            margin-right: 20px;
+        }
+        nav a {
+            font-size: 20px;
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+        }
+        nav img {
+            width: 50px;
+            cursor: pointer;
+        }
+        nav div h2 {
+            font-size: 30px;
+        }
+        .fa-solid {
+            font-size: 25px;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+
+                /* section  */
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0 50px;
+        }
+
+                /* home */
+
+        .home {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            gap: 70px;
+            /* min-height: 100vh; */
+            background: red;
+        }
+        .home section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 25px;
+            font-size: 16px;
+            margin-top: -200px;
+        }
+        .home article {
+            margin-top: 50px;
+        }
+        .home article img {
+            width: 400px;
+            cursor: pointer;
+        }
+        .home .button {
+            display: flex;
+            gap: 20px;
+        }
+        .home div button {
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            background-color: darkgray;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+        .home section i {
+            font-size: 35px;
+            cursor: pointer;
+        }
+        .home section .social-icon a {
+            color: black;
+            margin-right: 15px;
+        }
+
+                /* about  */
+
+        .about {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: lightgray;
+        }
+        .about section {
+            display: flex;
+            gap: 50px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 900px;
+        }
+        .about section div img {
+            width: 250px;
+        }
+        .about section div h1 {
+            margin-bottom: 20px;
+        }
+        .about section div article p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .about .button {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+        }
+        .about div button {
+            padding: 10px 25px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+                /* contact  */
+        
+        .contact {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            padding: 30px 0;
+            min-height: 100vh;
+            background-color: lightgray;
+        }
+        .contact section {
+            background-color: white;
+            /* padding: 20px; */
+            /* border-radius: 10px; */
+            display: flex;
+        }
+        .contact .contact-form { 
+            /* background: lightgoldenrodyellow; */
+            width: 350px;
+            padding: 20px;
+        }
+        .contact .contact-form h1 {
+            margin-bottom: 20px;
+        }
+        .contact .contact-form input {
+            width: 90%;
+            padding: 7px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .contact .contact-form textarea {
+            width: 90%;
+            padding: 5px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            resize: vertical;
+        }
+        .contact .contact-form button {
+            width: 90%;
+            margin-top: 10px;
+            padding: 7px 25px;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 5px;
+            border: none;
+            background-color: darkblue;
+            color: white;
+        }
+        
+
+                /* footer-style  */
+
+        footer {
+            background-color: lightgray;
+            padding: 20px 0 0 0;
+            margin-top: 20px;
+        }
+        footer section {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 50px;
+            gap: 50px;
+        }
+        footer section div {
+            max-width: 300px;
+            cursor: pointer;
+        }
+        .about-me h3, .contact-info h3, .linke h3 {
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-size: 22px;
+        }
+        .about-me p {
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .contact-info i {
+            margin-left: 0px;
+            margin-right: 5px;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .linke p a {
+            text-decoration: none;
+            color: black;
+            font-size: 18px;
+            line-height: 1.6;
+        }

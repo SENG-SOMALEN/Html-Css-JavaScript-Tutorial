@@ -1,0 +1,100 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array-JS</title>
+    <!-- flowbit -->
+</head>
+<body>
+    
+    <!-- card container -->
+    <div class="">
+        
+    </div>
+
+
+    <!-- Javascript -->
+    <script>
+        "use strict"
+        //using constutor
+        let arr1 = new Array("apple");
+        console.log("arr1: ", arr1);
+        // literal notatin
+        let arr2 = ["apple","banana"];
+        console.log("arr2: ", arr2);
+
+        //unshift: add a new item first element
+        let fruit = ["mango", "banana", "apple"];
+        console.log("fruit: ", fruit);
+        let newfruit = fruit.unshift("kiwi");
+        console.log("fruit: ", fruit);
+
+        //push: add a item last element
+        let arr3 = fruit.push("cherry");
+        console.log("fruit: ", fruit)
+
+        //pop: remove the last element
+        let arr4 = fruit.pop();
+        console.log("pop: remove the last element ", fruit); 
+
+        //splice: remove multiple element
+        let arr5 = fruit.splice(2,1, "orange"); // 2: index 1: remove 1
+        console.log("splice: ", fruit);
+
+        //shift: remove the first
+        let arr6 = fruit.shift();
+        console.log("shift: ", fruit);
+
+        //concat: merge multiple array = arr1 + arr2 +...arrN = newArr
+        let newArrCar = ["BMW", "tesla", "ford"];
+        let concatArr = fruit.concat(newArrCar);
+        console.log("concat: ", concatArr);
+
+        //Copy array
+
+        let username = ["nana", "dara", "john", "dodo"];
+        console.log("username: ", username);
+            // spread syntax
+        let username1 = [...username];
+        console.log("useername1 ...: ", username1);
+            // from method
+        let username2 = Array.from(username);
+        console.log("username2 from: ", username2);
+            //slice
+        let username3 = username.slice();
+        console.log("username3 slice: ", username3);
+        let username4 = username.slice(0,2);
+        console.log("username4: ", username4);
+
+        //object array
+        let unserInfo1 = {
+            username: "Malen",
+            dob: "04, 04 , 2004",
+            id: 20251228,
+            gender: "man"
+        }
+        let unserInfo2 = {
+            username: "Dara",
+            dob: "03, 03 , 2003",
+            id: 2025007,
+            gender: "man"
+        }
+        let userData =[unserInfo1, unserInfo2];
+        console.log("userData: " ,userData);
+
+        //mix array
+        let mixarr = [1000, "malen", unserInfo1];
+        console.log("mixarr: ", mixarr);
+
+        // map assece 
+        let arr7 = [1, 2, 3, 4, 5];
+        arr7[0] = arr7[0] * 2;
+        console.log("arr7: ", arr7);
+
+        let arr8 = arr7.map((num) =>{
+            return num * 2;
+        })
+        console.log("arr8: ", arr8);
+    </script>
+</body>
+</html>

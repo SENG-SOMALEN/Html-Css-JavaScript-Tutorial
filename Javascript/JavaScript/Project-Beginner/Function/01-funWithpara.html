@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function with parameter</title>
+</head>
+<body>
+    <div>
+        <input type="text" id="inEl" placeholder="enter name"><br>
+        <input type="number" id="inAge" placeholder="enter age"><br>
+
+        <button onclick="showInfo()">click me</button>
+    </div>
+
+    <script>
+        "use strict";
+        const inEl = document.getElementById("inEl");
+        const inAge = document.getElementById("inAge");
+
+        function showInfo(){
+            const userName = inEl.value.trim();
+            const userAge = Number(inAge.value.trim())
+            greeting(userName, userAge);
+        }
+
+        function greeting(name, age){
+            alert(`Hello, ${name}, I'm ${age} year old.`)
+        }
+    </script>
+</body>
+</html>

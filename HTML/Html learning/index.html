@@ -1,0 +1,108 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML-BASIC-STYLE</title>
+    
+    <link rel="icon" href="./image/logo-web_development-removebg-preview.png" typer="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- style  -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Inter", sans-serif;
+        }
+        header h1 {
+            text-align: center;
+            text-transform: uppercase;
+            padding: 15px 0;
+            font-size: 20px;
+            background: darkgray;
+        }
+        .navber {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 40px;
+            background: lightgray;
+        }
+        .navber ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .navber a {
+            cursor: pointer;
+            text-decoration: none;
+            color: black;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        .Container {
+            display: inline-flex;
+            align-items: center;
+            padding: 0 50px;
+            gap: 50px;
+        }
+        .cont-text {
+            font-size: 40px;
+        }
+        .cont-btn {
+            position: absolute;
+            top: 430px;
+            left: 50px;
+            display: flex;
+            gap: 15px;
+        }
+        .cont-btn button {
+            padding: 10px 20px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            background: darkblue;
+            color: white;
+            border-radius: 5px;
+        }
+        .cont-btn .btn2 {
+            background: none;
+            border: 1px solid darkblue;
+            color: black;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>welcome</h1>
+    </header>
+    <nav class="navber">
+        <h1>Web developer</h1>
+        <ul>
+            <li><a href="./html_code/test.html">Home</a></li>
+            <li><a href="">About</a></li>
+            <li><a href="">Skill</a></li>
+            <li><a href="">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="Container">
+        <div>
+            <h2 class="cont-text">hello, I'm <span style="color: blue;">Seng Somalen🤖</span></h2>
+            <h3 class="cont-text">web front end development</h3>
+            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Aliquid, laborum nisi similique dolorum blanditiis veniam cum, possimus aperiam esse quisquam culpa illum error, fuga itaque sequi officia quia. Cumque, illo?</p>
+        </div>
+        <div class="image-banner">
+            <img src="./image/fullstack-hero.png" alt="image-web-dev">
+        </div>
+        <div class="cont-btn">
+            <button>Read more</button>
+            <button class="btn2">Read more</button>
+        </div>
+    </div>
+</body>
+</html>

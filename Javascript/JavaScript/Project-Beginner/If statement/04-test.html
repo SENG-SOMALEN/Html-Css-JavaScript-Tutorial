@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Even or Odd Checker (ពិនិត្យលេខគូ ឬលេខសេស)</h1>
+        <input id="input" type="number" placeholder="enter a number">
+        <button id="btn" type="submit">check</button>
+        <p id="render"></p>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const btnEl = document.getElementById("btn");
+        const renderEl = document.getElementById("render");
+
+        function checkNumber() {
+            const value = Number(inputEl.value);
+            let result = "";
+
+            if (value % 2 == 0) {
+                result = "Number is Even";
+            }
+            else if (value % 2 == 1) {
+                result = "Number is Odd";
+            }
+            else {
+                result = "Num is Negative";
+            }
+            renderEl.textContent = result;
+        };
+
+        btnEl.addEventListener("click", checkNumber)
+    </script>
+</body>
+</html>

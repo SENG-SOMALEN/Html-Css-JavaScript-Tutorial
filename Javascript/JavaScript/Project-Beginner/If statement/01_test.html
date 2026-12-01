@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>check score</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>check score</h1>
+        <input id="input-value" type="number" placeholder="Enter your score">
+        <button id="btn" type="submit">submit</button>
+        <div>Result: <span id="result"></span></div>
+    </div>
+<script>
+    "use strict";
+    const inputValue = document.getElementById("input-value");
+    const button = document.getElementById("btn")
+    const result = document.getElementById("result");
+
+    button.addEventListener("click", ()=>{
+        const values = inputValue.value;
+        if (values >= 90) {
+            result.innerHTML = "Grade A";
+        }
+        else if (values >= 80) {
+            result.innerHTML = "Grade B";
+        }
+        else if (values >= 70) {
+            result.innerHTML = "Grade C";
+        }
+        else if (values >= 60) {
+            result.innerHTML = "Grade D";
+        }
+        else if (values >= 50) {
+            result.innerHTML = "Grade E";
+        }
+        else {
+            result.innerHTML = "Grade F"
+        }
+
+    })
+
+
+</script>
+</body>
+</html>

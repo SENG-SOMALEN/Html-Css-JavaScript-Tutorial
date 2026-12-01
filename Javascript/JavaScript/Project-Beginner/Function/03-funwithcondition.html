@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function with condition</title>
+</head>
+<body>
+    <div>
+        <h1>Function with condition😿</h1>
+
+        <input type="number" id="inAge" placeholder="enter your age">
+
+        <button onclick="showAge()">check age</button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        const inAge = document.getElementById("inAge");
+        const resultEl = document.getElementById("result");
+
+        function showAge(){
+            const ageValue = Number(inAge.value.trim());
+            inAge.value = "";
+
+            const render = conditionAge(ageValue);
+            resultEl.innerHTML = render;
+        }
+
+        function conditionAge(age){
+            if(age >= 18){
+                return "✅You age adults."
+            }
+            else{
+                return "❌You age not yet an adult."
+            }
+        }
+    </script>
+</body>
+</html>

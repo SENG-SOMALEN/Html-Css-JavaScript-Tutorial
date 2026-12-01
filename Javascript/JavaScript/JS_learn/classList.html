@@ -1,0 +1,42 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .highlight {
+            background-color: yellow;
+        }
+        .classone {
+            color: red;
+        }
+        .classtwo {
+            color: blue;
+        }
+        .classthree {
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="headone">Hello Word!</h1>
+
+
+
+
+    <script>
+        // ====> classList ប្រើសម្រាប់កែប្រែ class នៅក្នុង element HTML ដោយមិនបាច់ប្រើ className ផ្ទាល់របស់​ HTML។
+
+
+        
+        const headone = document.getElementById("headone");
+        headone.classList.add("highlight");
+        // headone.classList.remove("classone");
+        // headone.classList.toggle("classone");
+        // headone.classList.toggle("classone");
+        // headone.classList.toggle("classtwo");
+        // headone.classList.toggle("classtwo");
+        // headone.classList.replace("classtwo", "classthree");
+    </script>
+</body>
+</html>

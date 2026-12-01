@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Image Banner Fade</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .banner {
+      position: relative;
+      overflow: hidden;
+      height: 80vh;
+    }
+
+    .banner img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .banner img.active {
+      opacity: 1;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body class="m-0 p-0">
+  <!-- Header -->
+  <header class="bg-gray-200 flex justify-center items-center py-3 shadow">
+    <h1 class="text-3xl font-semibold">IMAGES SCROLL</h1>
+  </header>
+
+  <!-- Banner Section -->
+  <section class="banner flex justify-center items-center">
+    <img src="https://wallpapers.com/images/hd/4k-mountain-l3f04sogeaabr5h0.jpg" class="active" alt="">
+    <img src="https://4kwallpapers.com/images/wallpapers/mountain-peak-above-3840x2160-12251.jpg" alt="">
+    <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1920&q=80" alt="">
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1920&q=80" alt="">
+
+    <h1 class="absolute text-white text-8xl font-bold drop-shadow-lg">HELLO</h1>
+  </section>
+
+  <!-- JavaScript -->
+  <script>
+    const images = document.querySelectorAll(".banner img");
+    let current = 0;
+
+    setInterval(() => {
+      images[current].classList.remove("active");
+      current = (current + 1) % images.length;
+      images[current].classList.add("active");
+    }, 4000); // ប្ដូររាល់ 4 វិនាទី
+  </script>
+</body>
+</html>

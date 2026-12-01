@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: black; color: white;">
+    <div>
+        <h1>Push, Pop, leght</h1>
+        <button onclick="pushFruits()">push</button>
+        <button onclick="popFruits()">pop</button>
+        <input type="text" id="input" placeholder="enter fruits name">
+        <p id="count"></p>
+        <ul id="render"></ul>
+    </div>
+
+    <script>
+        "use strict";
+        const renderEl = document.getElementById("render");
+        const countEl = document.getElementById("count");
+        const inputEl = document.getElementById("input");
+
+        const fruits = ["🍎apple", "🍌banana"];
+        let result = "";
+
+        function showFruits() {
+            for (let i = 0; i < fruits.length; i++) {
+                result += "<li>item: " + fruits[i] + "</li>";
+            };
+
+            renderEl.innerHTML = result;
+            countEl.innerHTML = "total fruits: " + fruits.length;
+        };
+
+        function pushFruits() {
+            const valueEl = inputEl.value.trim();
+            
+            // check emty
+            if (valueEl === "") {
+                alert("Please Enter fruits!");
+                return; 
+            }
+            // check duplicate
+            if (fruits.includes(valueEl)) {
+                alert("This fruits already exists!");
+                return;
+            }
+            // add fruits
+            fruits.push(valueEl);
+
+            inputEl.value = ""; // clear value
+            showFruits();
+        };
+
+        function popFruits() {
+            fruits.pop();
+            showFruits();
+        };
+        
+        showFruits();
+    </script>
+</body>
+
+</html>

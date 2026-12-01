@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>Even Number Finder (ស្វែងរកលេខគូ)</h1>
+        <input id="input" type="number" placeholder="enter a number">
+        <button id="btn" type="submit">find Number</button>
+        <p id="render"></p>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const btnEl = document.getElementById("btn");
+        const renderEl = document.getElementById("render");
+
+        function finderNumber() {
+            const value = Number(inputEl.value);
+            let rendertxt = "found: ";
+
+            for (let i = 1; i <= value; i++) {
+                if (i % 2 === 0) {
+                    rendertxt += i + " ";
+                }
+            }
+            renderEl.textContent = rendertxt;
+        };
+        btnEl.addEventListener("click", finderNumber) 
+    </script>
+</body>
+</html>

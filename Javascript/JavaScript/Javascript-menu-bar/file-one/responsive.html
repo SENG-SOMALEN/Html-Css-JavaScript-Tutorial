@@ -1,0 +1,112 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .header{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(63, 55, 55, 0.1);
+            border-bottom: 2px solid rgb(92, 84, 84);
+            z-index: 1000;
+        }
+        .logo{
+            color: #999;
+            font-size: 25px;
+            font-weight: 600;
+            cursor: default;
+        }
+        .navbar a{
+            color: #999;
+            font-size: 18px;
+            text-decoration: none;
+            margin-left: 35px;
+            transition: 0.3s;
+        }
+        .navbar a:hover{
+            color: #333;
+        }
+        #menu-icon{
+            font-size: 36px;
+            color: #333;
+            display: none;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        #menu-icon:hover {
+            transform: scale(1.1);
+        }
+        @media (max-width: 992px){
+            .header{
+                padding: 1.25rem 4%;
+            }
+        }
+        @media (max-width: 768px){
+            #menu-icon{
+                display: block;
+            }
+            .navbar{
+                position: absolute;
+                top: 100%;
+                left: -100%;
+                width: 100%;
+                padding: 20px 30px;
+                text-align: center;
+                background: rgb(94, 82, 82);
+                flex-direction: column;
+                transition: all 0.3s ease;
+                opacity: 0;
+            }
+            .navbar.active {
+                left: 0;
+                opacity: 1;
+            }
+            .navbar a{
+                display: block;
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="#" class="logo">Logo</a>
+
+        <i class="fa-solid fa-bars" id="menu-icon"></i>
+        <!-- <i class="fa-solid fa-xmark"></i> -->
+        
+        <nav class="navbar">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Portfolio</a>
+            <a href="#">Services</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <script>
+        const mybutton = document.querySelector('#menu-icon');
+        const myNavbar = document.querySelector('.navbar');
+
+        mybutton.addEventListener('click', () =>{
+            mybutton.classList.toggle('fa-bars');
+            mybutton.classList.toggle('fa-xmark');
+            myNavbar.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

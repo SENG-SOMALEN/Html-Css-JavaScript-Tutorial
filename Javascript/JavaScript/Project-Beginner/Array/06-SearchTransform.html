@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search &Transform Array</title>
+</head>
+<body style="font-family: sans-serif;">
+    <div>
+        <h1>🔎Search & 🐦‍🔥Transform Array</h1>
+        <input type="text" id="input" placeholder="enter" oninput="searchData()">
+        <h4 id="result"></h4>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const resultEl = document.getElementById("result");
+
+        // create array of Object
+        const students = [
+            {   
+                id: 1,
+                name: "john",
+                position: "A"
+            },
+            {
+                id: 2,
+                name: "liza",
+                position: "A"
+            },
+            {
+                id: 3,
+                name: "dara",
+                position: "B",
+            }
+        ];
+
+        // fun show data
+        function showData(ren){
+            // render 
+            resultEl.innerHTML = ren.map(item=>
+            `<li> name: ${item.name}, position: ${item.position}`
+            ).join("");
+        };
+        // calling fun show parameter
+        showData(students);
+        // fun search data
+        function searchData(){
+            const valueEl = inputEl.value.trim().toLowerCase();
+
+            const filtered = students.filter(item=> item.name.toLowerCase().includes(valueEl));
+
+            showData(filtered);
+        };
+    </script>
+</body>
+</html>

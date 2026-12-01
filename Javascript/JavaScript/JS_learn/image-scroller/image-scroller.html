@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>imageScroll</title>
+    <!-- CDL icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- CDN link tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        .imageScroll {
+            overflow-x: auto;
+            scroll-behavior: smooth;
+        }
+        .imageScroll::-webkit-scrollbar {
+            display: none;
+        }       
+    </style>
+</head>
+<body class="flex jutify-center items-center">
+    <section class="max-w-7xl mx-auto py-4 bg-">
+        <div class="containScroll border-gray-50 py-2 px-3 rounded-lg relative">
+            <div>
+                <button><i class="fa-solid fa-less-than absolute bottom-[45%] left-[-20px] "></i></button>
+                <button><i class="fa-solid fa-greater-than absolute bottom-[45%] right-[-20px]"></i></button>
+            </div>
+            <section class="imageScroll border-2 px-2 flex space-x-4 py-5 rounded-lg relative ">
+                <!-- imgage here -->
+            </section>
+            
+        </div>
+    </section>
+    <!-- javascript -->
+    <script src="./script.js"></script>
+</body>
+</html>

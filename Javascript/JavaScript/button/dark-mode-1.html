@@ -1,0 +1,72 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: .4s;
+        }
+        .input{
+            visibility: hidden;
+        }
+        .lable{
+            position: absolute;
+            background-color: rgb(159, 150, 150);
+            width: 80px;
+            height: 40px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .circle{
+            position: absolute;
+            background-color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            top: 5px;
+            left: 3px;
+            animation: toggleOff .4s linear forwards;
+        }
+        @keyframes toggleOff{
+            0%{
+                transform: translateX(30px);
+            }
+            100%{
+                transform: translateX(0px);
+            }
+        }
+        .input:checked + .lable{
+            background-color: white;
+        }
+        .input:checked + .lable .circle{
+            background-color: black;
+            animation: toggleOn .4s linear forwards;
+        }
+        @keyframes toggleOn{
+            0%{
+                transform: translateX(0px);
+            }
+            100%{
+                transform: translateX(30px);
+            }
+        }
+        
+    </style>
+</head>
+<body>
+    <input type="checkbox" class="input" id="toggle">
+    <label for="toggle" class="lable">
+        <div class="circle"></div>
+    </label>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- /* Document object Model */ -->
+    <!-- get by id name getElementById -->
+    <!-- get by class name getElementsByClassName -->
+    <!-- get by tag name getElementsByTagName -->
+    <!-- get by query selector querySelector -->
+    <!-- get by query selector all querySelectorAll -->
+
+    <h1 id="Heading1">Good Everning</h1>
+    
+    <button id="btn1" type="submit" onclick="clickbtn()">submit</button>
+    <button id="btn" type="button">Click me</button> <!--/*  onclick event  */-->
+    <script>
+        // add element
+        const Heading1 = document.getElementById("Heading1");
+        const addElement = document.createElement("div");
+        addElement.textContent = "Hello World";
+        Heading1.appendChild(addElement);
+        // delete element
+        const oldelement = document.getElementById('element');
+        h1.removeChild(element);
+
+
+
+        const btn1 = document.getElementById("btn1");
+        function clickbtn(){
+            alert("Welcome to the DOM");
+        }
+
+
+        const btn = document.getElementById("btn");
+        btn.addEventListener('click', function(){
+            alert("Welcome to the DOM");
+        });
+    </script>
+</body>
+</html> 

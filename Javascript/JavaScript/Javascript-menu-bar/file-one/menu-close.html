@@ -1,0 +1,41 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        #icon-menu{
+            font-size: 50px;
+            transition-property: transform;
+            transition-duration: .5s;
+            transition-timing-function: linear;
+            transition-delay: 0s;
+            margin-left: 30px;
+        }
+        .active{
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body>
+    <i class="fa-solid fa-bars" id="icon-menu"></i>
+    <i class="fa-solid fa-bars" id="icon-menu"></i>
+    <i class="fa-solid fa-bars" id="icon-menu"></i>
+    <i class="fa-solid fa-bars" id="icon-menu"></i>
+    <i class="fa-solid fa-bars" id="icon-menu"></i>
+    <script>
+        const rotateIcon = document.querySelectorAll('#icon-menu');
+        rotateIcon.forEach(button =>{
+            button.addEventListener('mouseover', event =>{
+                button.classList.toggle('fa-xmark');
+                button.classList.toggle('active');
+            });
+            button.addEventListener('mouseout', event =>{
+                button.classList.toggle('fa-xmark');
+                button.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

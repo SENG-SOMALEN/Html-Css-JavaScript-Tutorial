@@ -1,0 +1,81 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .menu-nav {
+            background-color: #9b8686;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+        }
+        .menu-nav h1 {
+            font-size: 2rem;
+            color: #f4f4f4;
+        }
+        .menu-nav ul{
+            display: flex;
+            list-style: none;
+        }
+        .menu-nav a {
+            text-decoration: none;
+            color: #f4f4f4;
+            font-size: 20px;
+            margin: 0 20px;
+            position: relative;
+        }
+        .menu-nav a::after {
+            content: '';
+            position: absolute;
+            background-color: red;
+            width: 0; /* Default to no underline */
+            height: 2.7px;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        .menu-nav a:hover::after,
+        .menu-nav .active::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu-nav">
+        <h1>My Website</h1>
+        <ul>
+            <li><a class="active" href="#index.html">Home</a></li>
+            <li><a href="#about.html">About</a></li>
+            <li><a href="#services.html">Services</a></li>
+            <li><a href="#contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</body>
+<script>
+    // return be array of all links in the menu
+    const menulinks = document.querySelectorAll('.menu-nav a'); 
+    // Loop through each link
+    menulinks.forEach((link)=>{
+        // Add click event listener to each link
+        link.addEventListener('click', (e)=> {
+            // Prevent default link behavior
+            e.preventDefault(); 
+            // Remove 'active' class from all links
+            menulinks.forEach((change) => change.classList.remove('active'));
+            // Add 'active' class to the clicked link
+            link.classList.add('active');
+        })
+    })
+</script>
+</html>

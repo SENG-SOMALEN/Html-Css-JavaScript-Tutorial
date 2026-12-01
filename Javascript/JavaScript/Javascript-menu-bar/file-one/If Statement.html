@@ -1,0 +1,84 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            width: 200px;
+            height: 30px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 16px;
+        }
+        .btnSubmit{
+            margin-top: 10px;
+            width: 100px;
+            height: 30px;
+            border: none;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btnSubmit:hover{
+            background-color: #218838;
+        }
+        .content{
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>If Statement</h1>
+    <input type="text" id="inputField" placeholder="Enter your age">
+    <button class="btnSubmit">submit</button>
+    <p class="content"></p>
+
+
+    <script>
+// Get the input field, content paragraph, and button elements
+const inputField = document.getElementById('inputField');
+const content = document.querySelector('.content');
+const btnSubmit = document.querySelector('.btnSubmit');
+// Declare a variable to hold the age
+let age;
+// Add an event listener to the button
+btnSubmit.addEventListener('click', ()=>{
+
+    // Get the value from the input field and convert it to a number
+    age = inputField.value;
+    age = Number(age);
+
+    // Check if the input is a number
+    if (age >= 18){
+        content.textContent = 'You are old enough to vote'
+    }
+    else if (age < 18 && age >= 0){
+        content.textContent = 'You are not old enough to vote'
+    }
+    else{
+        content.textContent = 'Please enter a valid age'
+    }
+})
+
+
+
+    </script>
+</body>
+</html>

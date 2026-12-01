@@ -1,0 +1,76 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=  , initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         #countlabel{
+            display: block;
+            text-align: center;
+            font-size: 5em;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+         }
+         #btnContainer{
+            text-align: center;
+         }
+         .btn{
+            padding: 10px 30px;
+            background: rgb(99, 205, 34);
+            border: none;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1em;
+            border-radius: 7px;
+            cursor: pointer;
+            margin: 0 7px;
+            transition: background .25s;
+            font-weight: 600;
+         }
+         .btn:hover{
+            background: rgb(154, 255, 91);
+         } 
+
+    </style>
+</head>
+<body>
+    <label id="countlabel">0</label>
+    <div id="btnContainer">
+        <button id="decreaseBtn" class="btn">ថយចុះ</button>
+        <button id="resetBtn" class="btn">កំណត់ឡើងវិញ</button>
+        <button id="increaseBtn" class="btn">បង្កើនឡើង</button>
+    </div>
+
+    <script>
+
+ 
+const decreaseBtn = document.getElementById('decreaseBtn');
+const resetBtn = document.getElementById('resetBtn');
+const increaseBtn = document.getElementById('increaseBtn');
+const countlabel = document.getElementById('countlabel');
+
+let count = 0;
+
+decreaseBtn.onclick = function(){
+    count--;
+    countlabel.textContent = count;
+}
+increaseBtn.onclick = function(){
+    count++;
+    countlabel.textContent = count;
+}
+resetBtn.onclick = function(){
+    count = 0;
+    countlabel.textContent = count;
+}
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+</html>

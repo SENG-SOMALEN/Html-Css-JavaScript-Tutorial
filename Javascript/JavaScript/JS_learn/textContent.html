@@ -1,0 +1,58 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- linke tailwind css -->
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+    <div class="text-center">
+        <h1 class="text-[42px]">Goog morning</h1>
+        <h4>click emo</h4>
+        <span class="text-[14px]" id="happy-btn" onclick="happy()">😁</span>
+        <span class="text-[14px]" id="sad-btn" onclick="sad()">😪</span>
+        <span class="text-[14px]" id="cute-btn" onclick="cute()">🥺</span>
+        <p class="text-[42px]" id="text-description"></p>
+        <img id="image" src="" class="">
+    </div>
+
+    <script>
+        "use strict"
+        // ====> textContent ប្រើសម្រាប់កែប្រែ Create អត្ថបទ  ដោយមិនគិតពី tags របស់ HTML ទេ ។
+        // btn-click
+        const happyBtn = document.getElementById("happy-btn");
+        const sadBtn = document.getElementById("sad-btn");
+        const cuteBtn = document.getElementById("cute-btn");
+        // text-alter and image
+        const text = document.getElementById("text-description");
+        const image = document.getElementById("image");
+
+        // even
+        let currentFontSize = 14;
+
+
+        function happy() {
+            currentFontSize += 3;
+            happyBtn.style.fontSize = currentFontSize + "px"
+            text.textContent = "I am very Happy!!";
+            image.src = ("https://media.tenor.com/UTrLSr85tYEAAAAM/happy-cat-cat.gif");
+        }
+
+        function sad() {
+            
+            text.textContent = "I am very sad!!";
+            image.src = "https://media.tenor.com/CtzIdtgd52kAAAAM/remember-when.gif";
+        }
+
+        function cute() {
+            
+            text.textContent = "I am very cute!!";
+            image.src = "https://i.pinimg.com/originals/f2/ab/1a/f2ab1af79d72d94a114bc9fe5a891835.gif";
+        }
+
+
+    </script>
+</body>
+</html>

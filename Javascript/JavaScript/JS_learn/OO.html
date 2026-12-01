@@ -1,0 +1,80 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button class="">Show Quantity</button>
+    <button class="addnumber">Add to cart</button>
+    <button class="btn2">+2</button>
+    <button class="btn3">+3</button>
+    <button class="btn4">+4</button>
+    <button class="btn5">+5</button>
+    <button class="removeNumber">Remove from cart</button>
+    <button class="btn_2">-2</button>
+    <button class="btn_3">-3</button>
+    <p id="paraShow"></p>   
+
+
+    <script>
+        const paraShow = document.querySelector('#paraShow');
+        let cartQuantity = 0; // Initialize cart quantity
+
+        // Function to update the cart quantity display
+        function updateCartDisplay() {
+            paraShow.innerHTML = `Cart Quantity: ${cartQuantity}`;
+        }
+
+        // Event listeners for each button
+        document.querySelector('.addnumber').addEventListener('click', () => {
+            cartQuantity += 1;
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn2').addEventListener('click', () => {
+            cartQuantity += 2;
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn3').addEventListener('click', () => {
+            cartQuantity += 3;
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn4').addEventListener('click', () => {
+            cartQuantity += 4;
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn5').addEventListener('click', () => {
+            cartQuantity += 5;
+            updateCartDisplay();
+        });
+
+        document.querySelector('.removeNumber').addEventListener('click', () => {
+            if (cartQuantity > 0) {
+                cartQuantity -= 1;
+            }
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn_2').addEventListener('click', () => {
+            if (cartQuantity >= 2) {
+                cartQuantity -= 2;
+            }
+            updateCartDisplay();
+        });
+
+        document.querySelector('.btn_3').addEventListener('click', () => {
+            if (cartQuantity >= 3) {
+                cartQuantity -= 3;
+            }
+            updateCartDisplay();
+        });
+
+        // Initialize the display
+        updateCartDisplay();
+    </script>
+</body>
+</html>

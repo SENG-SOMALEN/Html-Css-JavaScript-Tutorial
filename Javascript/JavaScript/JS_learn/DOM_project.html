@@ -1,0 +1,177 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+
+
+
+    <button class="">Show Quantity</button>
+    <button class="addnumber">Add to cart</button>
+    <button class="btn2">+2</button>
+    <button class="btn3">+3</button>
+    <button class="btn4">+4</button>
+    <button class="btn5">+5</button>
+    <button class="removeNumber">Remove from cart </button>
+    <button class="btn_2">-2</button>
+    <button class="btn_3">-3</button>
+    <p id="paraShow"></p>
+
+
+
+
+
+    <!-- exercise_04 -->
+    <!-- <input type="text" placeholder="cost" class="inText">
+    <p class="para"></p> -->
+
+
+    <!-- ==> Exercise_03 -->
+
+    <!-- <input type="text" placeholder="cost" class="InputElement">
+    <button class="btnElement">Submite</button>
+    <p class="paraElement"></p> -->
+
+
+    <!-- ==> Exercise_02 -->
+
+    <!-- <button>9a</button>
+    <button class="btn9b">9b</button> -->
+
+
+
+    <!-- ==> Exercise_01 -->
+    <!-- <button class="heads">Heads</button>
+    <button class="tails">Tails</button>
+    <p class="user"></p> -->
+
+
+
+    <script>
+        const paraShow = document.querySelector('#paraShow');
+        let cartQuantity = 0;
+
+        function firstCart(){
+            paraShow.innerHTML = `Cart Quantity: ${cartQuantity}`
+        }
+
+        document.querySelector('.addnumber').addEventListener('click', function(){
+            cartQuantity += 1;
+            firstCart();
+        })
+
+        document.querySelector('.btn2').addEventListener('click', function(){
+            cartQuantity += 2;
+            firstCart();
+        })
+
+        document.querySelector('.btn3').addEventListener('click', function(){
+            cartQuantity += 3;
+            firstCart();
+        })
+
+        document.querySelector('.btn4').addEventListener('click', function(){
+            cartQuantity += 4;
+            firstCart();
+        })
+
+        document.querySelector('.btn5').addEventListener('click', function(){
+            cartQuantity += 5;
+            firstCart();
+        })
+
+        document.querySelector('.removeNumber').addEventListener('click', function(){
+            if (cartQuantity > 0){
+                cartQuantity -= 1;
+                firstCart();
+            }
+        })
+
+        document.querySelector('.btn_2').addEventListener('click', function(){
+            if (cartQuantity >= 2){
+                cartQuantity -= 2;
+                firstCart();
+            }
+        })
+
+        document.querySelector('.btn_3').addEventListener('click', function(){
+            if (cartQuantity >= 3){
+                cartQuantity -= 3;
+                firstCart();
+            }
+        })
+        firstCart();
+
+
+
+
+
+
+
+
+        // exercise_04
+
+        /*
+        const input = document.querySelector(".inText");
+        const text = document.querySelector(".para");
+        input.addEventListener("keyup", function(){
+
+            let textElement = input.value;
+            text.innerText = textElement;
+        })
+        */
+
+
+
+
+
+
+        // excercise_03
+        /*
+        const inputElement = document.querySelector(".InputElement");
+        const btnElement = document.querySelector(".btnElement");
+        const paraElement = document.querySelector(".paraElement");
+
+        btnElement.addEventListener("click", ()=>{
+            let inputValue = Number(inputElement.value);
+
+            if (isNaN(inputValue)) {
+                paraElement.textContent = "Please enter a valid number!";
+                return;
+            }
+            
+            if (inputValue < 40) {
+                inputValue = inputValue + 10;
+            }
+            paraElement.innerHTML = `Total:$${inputValue.toFixed(2)}`;
+
+        })
+
+        inputElement.addEventListener("keydown", function (event){
+            if (event.key === "Enter") {
+                btnElement.click();
+            }
+        })
+        */
+
+
+
+
+        // exercise_01_02
+        /*
+        const heads = document.querySelector(".heads");
+        const tails = document.querySelector(".tails");
+        const user = document.querySelector(".user");
+
+        heads.addEventListener('click', function(){
+            user.textContent = "You got: Heads";
+        });
+        tails.addEventListener('click', function(){
+            user.textContent = "You got: Tails";
+        });
+        */
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="font-family: sans-serif;">
+    <div>
+        <h1>Arry with ForEach method</h1>
+        <button onclick="pushFruits()">add</button>
+        <button onclick="popFruits()">remove</button>
+        <input id="input" type="text" placeholder="enter fruits">
+        <h3 id="count"></h3>
+        <h3 id="render"></h3>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const renderEl = document.getElementById("render");
+        const countEl = document.getElementById("count");
+        // create arry
+        const arrFruits = ["apple", "banana"];
+        let result = "";
+
+        function showFruits(){
+
+            arrFruits.forEach((fruit, index)=>{
+                result += "<li>Items: " + fruit + "</li>";
+            });
+            countEl.innerHTML = "Total item: " + arrFruits.length;
+            renderEl.innerHTML = result;
+        };
+
+        function pushFruits(){
+            const valueEl = inputEl.value.trim();
+
+            if (valueEl === "") {
+                alert("Please enter a fruit!");
+                return;
+            }
+            if (arr.includes(valueEl)) {
+                alert("this a fruits exists!")
+                return;
+            }
+            arrFruits.push(valueEl);
+            inputEl.value = "";
+            showFruits();
+        };
+
+        function popFruits(){
+            const valueEl = inputEl.value.trim();
+
+            if (valueEl === "") {
+                alert("Please enter name fruit remove!")
+                return;
+            }
+
+            const index = arrFruits.indexOf(valueEl);
+            if (index === -1) {
+                alert("fruit not found!")
+                return;
+            }
+
+            arrFruits.splice(index, 1);
+            inputEl.value = "";
+            showFruits();
+        };
+        showFruits();
+    </script>
+</body>
+</html>

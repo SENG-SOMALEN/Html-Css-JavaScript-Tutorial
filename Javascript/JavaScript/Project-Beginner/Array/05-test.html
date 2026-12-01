@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search & Transform Array</title>
+</head>
+<body style="font-family: sans-serif;">
+    <div>
+        <h1>Search & Transform Array</h1>
+        <input type="text" id="input" placeholder="enter" oninput="searchData()">
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        "use strict";
+        const resultEl = document.getElementById("result");
+        const inputEl = document.getElementById("input");
+        // array of object
+        const car = [
+            {
+                id: 1,
+                make: "tesla",
+                model: "model 2",
+                year: 2022
+            },
+            {
+                id: 2,
+                make: "tesla",
+                model: "model 4",
+                year: 2023
+
+            }
+        ];
+
+        function showData(item){
+            resultEl.innerHTML = item.map(items=>
+                `<li>make ${items.make}, model ${items.model}, year ${items.year} </li>`
+            ).join("");
+        };
+
+        function searchData(){
+            const keyword = inputEl.value.trim().toLowerCase();
+
+            const filtered = car.filter(items=>items.model.toLowerCase().includes(keyword));
+            showData(filtered)
+        };
+        showData(car);
+
+
+    </script>
+</body>
+</html>

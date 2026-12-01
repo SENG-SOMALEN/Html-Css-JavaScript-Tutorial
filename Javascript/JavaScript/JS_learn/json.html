@@ -1,0 +1,40 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- jacascript -->
+     <script>
+        // Oject javasscrtopt
+        const person = {
+            name: "Malen",
+            gender: "Male",
+            age: 18,
+            hobbies: ["Reading", "Traveling", "Gaming"],
+            address: {
+                street: "123 Main St",
+                city: "Phnom Penh",
+                country: "CAM"
+            }
+        }
+
+        // Convert javascript object to json string
+        const jsonString = JSON.stringify(person);
+        console.log("JSON string:", jsonString);
+
+        // JSON string to JavaScript object
+        const JSONString = {
+            "name": "Malen",
+            "gender": "Male",
+            "age": 18,
+            "hobbies": ["Reading", "Traveling", "Gaming"],
+        }
+
+        // Convert JSON string to JavaScript object
+        const Jsonoject = JSON.parse(JSON.stringify(JSONString));
+        console.log("JavaScript object:", Jsonoject);
+     </script>
+</body>
+</html>4

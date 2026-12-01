@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day of the Week</title>
+</head>
+<body>
+    <div>
+        <h1>Day of the week</h1>
+        <input id="input" type="text" placeholder="Enter your day">
+        <button id="btn" type="submit">check</button>
+        <p id="render"></p>
+    </div>
+
+    <script>
+        "use strict";
+        const inputEl = document.getElementById("input");
+        const btnEl = document.getElementById("btn");
+        const renderEl = document.getElementById("render");
+
+
+        function checkDay() {
+            const ValueUser = parseInt(inputEl.value);
+            let result = "";
+
+            switch (ValueUser) {
+                case 1:
+                    result = "Monday";
+                    break;
+                case 2:
+                    result = "TuesDay";
+                    break;
+                case 3:
+                    result = "WendnesDay";
+                    break;
+                case 4:
+                    result = "Thursday";
+                    break;
+                case 5:
+                    result = "Friday";
+                    break;
+                case 6:
+                    result = "Saturday";
+                    break;
+                case 7:
+                    result = "Sunday";
+                    break;
+                default:
+                    result = "Invalid number! Please enter 1-7.";
+            };
+            // render 
+            renderEl.textContent = result;
+        };
+
+        btnEl.addEventListener("click", checkDay);
+    </script>
+</body>
+</html>

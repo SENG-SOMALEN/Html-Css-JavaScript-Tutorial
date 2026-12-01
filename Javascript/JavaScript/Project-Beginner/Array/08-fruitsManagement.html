@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍎</title>
+</head>
+
+<body style="background: black; color: whitesmoke; font-family: sans-serif;">
+    <div>
+        <h1>Fruits Management</h1>
+        <input type="text" id="input" placeholder="enter fruits" >
+        <button onclick="addFruits()">add</button>
+        <div style="margin-top: 5px;"><input type="search" id="search" placeholder="search" oninput="searchFruits()"></div>
+        <h5 id="message"></h5>
+        <ul id="display"></ul>
+        
+    </div>
+
+    <script>
+        "use strict";
+        // dom
+        const displayEl = document.getElementById("display");
+        const inputEl = document.getElementById("input");
+        const searchEl = document.getElementById("search");
+        const messageEl = document.getElementById("message");
+
+        // create fruits array of object
+        const fruits = [
+            { id: 1, name: "apple", emoji: "🍎" },
+        ];
+
+        function fruitsShow(items, keyword="") {
+
+            if(items.length === 0){
+                displayEl.innerHTML = "";
+                messageEl.innerHTML = "❌ No result found!";
+                return;
+            }
+            messageEl.innerHTML = "";
+
+            displayEl.innerHTML = items.map(item => {
+                let name = item.name;
+
+                if(keyword !== ""){
+                    const regex = new RegExp(`(${keyword})`, "gi");
+                    name = name.replace(regex, "<mark>$1</mark>")
+                }
+                return `
+                <li>
+                    ${item.emoji} ${name}
+                    <button onclick="updateFruits(${item.id})">update</button>
+                    <button onclick="deleteFruits(${item.id})">delete</button>
+                </li>`;
+            }).join("");
+        }
+        fruitsShow(fruits);
+
+        // fun search use (filter)
+        function searchFruits(){
+            const valueEl = searchEl.value.trim().toLowerCase();
+
+            const filtered = fruits.filter(f => 
+                f.name.toLowerCase().includes(valueEl) ||
+                f.emoji.includes(valueEl)
+            );
+            fruitsShow(filtered, valueEl)
+        };
+        
+        // fun add item
+        function addFruits(){
+            const valueEl = inputEl.value.trim().toLowerCase();
+            if(valueEl === ""){
+                alert("Please enter your fruits");
+                return;
+            }
+
+            const isExist = fruits.some(f => f.name.toLowerCase() === valueEl);
+            if(isExist){
+                alert("this item is exist");
+                return;
+            }
+            
+            const newFruits = {
+                id: fruits.length + 1,
+                name: valueEl,
+                emoji: ""
+            }
+
+            fruits.push(newFruits);
+            inputEl.value = "";
+            fruitsShow(fruits);
+        };
+
+        // fun update
+        function updateFruits(id){
+            // select id in fruits
+            const index = fruits.find(f => f.id === id);
+            const updateValue = prompt("update value", index.name)
+
+            if (!index) { return; }
+            // statement value
+            if (updateValue !== null && updateValue.trim() !== "") {
+                index.name = updateValue.trim().toLowerCase();
+                fruitsShow(fruits);
+            }
+            else {
+                alert("Please enter your name and emoji");
+            }
+        };
+
+        // fun delete fruits use (splice) method
+        function deleteFruits(id) {
+            if(confirm("Are you sure you want to delete?")){
+                const index = fruits.indexOf(f => f.id !== id)
+                fruits.splice(index, 1)
+                fruitsShow(fruits);
+            }
+        };
+    </script>
+</body>
+
+</html>

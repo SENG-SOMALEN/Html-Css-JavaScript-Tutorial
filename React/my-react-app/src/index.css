@@ -1,0 +1,77 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
+    height: 100vh;
+}
+.container {
+    background-color: grey;
+    width: 400px;
+    padding: 20px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+/* toggle button */
+.toggleButton {
+    width: 300px;
+    background-color: gray;
+    padding: 15px;
+    text-align: center;
+    border-radius: 15px;
+}
+.toggleButton button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    background-color: rgb(20, 218, 20);
+    color: white;
+    transition: background-color 0.3s ease;
+}
+button:hover {
+    background-color: rgb(6, 165, 6);
+}
+
+
+
+div {
+    display: flex;
+    gap: 20px;
+}
+article {
+    background-color: rgb(53, 51, 51);
+    padding: 5px;
+    border-radius: 7px;
+    width: 300px;
+    height: 200px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+img {
+    width: 100px;
+    border-radius: 50%;
+    margin-top: 20px;
+}
+button {
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-left: 3px;
+    font-family: sans-serif;
+    transition: all .2s ease-in;
+}
+span {
+    font-size: 30px;
+}

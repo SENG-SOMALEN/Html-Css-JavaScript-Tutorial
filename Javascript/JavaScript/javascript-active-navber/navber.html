@@ -1,0 +1,84 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .menu {
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            width: 280px;
+        }
+        .menu h1 {
+            font-size: 2rem;
+            padding-top: 20px;
+            padding-bottom: 15px;
+            text-align: center;
+        }
+        .menu li {
+            list-style: none;
+            margin: 10px 0;
+            padding: 10px 4px;
+            border-radius: 5px;
+        }
+        .menu a {
+            text-decoration: none;
+            color: #ffff;
+            font-size: 24px;
+            transition: color 0.5s ease;
+            transition: text-decoration 0.9s ease, color 0.5s ease;
+        }
+        .menu a:hover {
+            color: #ff6347;
+            
+        }
+        .menu .active{
+            color: #ff6347;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="menu ">
+        <h1>My Website</h1>
+        <ul>
+            <li><a class="active" href="#index.html">Home</a></li>
+            <li><a href="#about.html">About</a></li>
+            <li><a href="#services.html">Services</a></li>
+            <li><a href="#contact.html">Contact</a></li>
+        </ul>
+    </nav>
+</body>
+    <script>
+        // JavaScript can be added here if needed for interactivity
+        // For example, to handle active link highlighting dynamically
+        // const links = document.querySelectorAll('.menu a');
+
+        // links.forEach(link => {
+        //     link.addEventListener('click', () => {
+        //         links.forEach(l => l.classList.remove('active'));
+        //         link.classList.add('active');
+        //     });
+        // });
+
+        const menulinks = document.querySelectorAll('.menu a'); // return be array of all links in the menu
+        
+        menulinks.forEach(link => {
+            link.addEventListener("click", () => {
+                menulinks.forEach(e => e.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</html>

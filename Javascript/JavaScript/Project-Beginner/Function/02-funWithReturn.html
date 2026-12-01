@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>function with return</title>
+</head>
+<body>
+    <div>
+        <h1>Function with Return🥝</h1>
+        <input type="number" id="num1" placeholder="member01"><br>
+        <input type="number" id="num2" placeholder="member02"><br>
+
+        <button onclick="calcualtor()">Calculate</button><br>
+
+        <h5 id="result"></h5>
+    </div>
+
+    <script>
+        const num1 = document.getElementById("num1");
+        const num2 = document.getElementById("num2");
+        const result = document.getElementById("result")
+
+        function calcualtor(){
+            const number1 = Number(num1.value.trim());
+            const number2 = Number(num2.value.trim());
+
+            const add = sum(number1, number2);
+            result.innerHTML = add
+        }
+
+        function sum(num1, num2){
+            return num1 + num2
+        }
+    </script>
+</body>
+</html>
